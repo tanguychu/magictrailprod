@@ -13,6 +13,10 @@ logging.basicConfig(
 )
 logger = logging.getLogger("myapp")
 
+# httpx logue les URLs complètes en INFO, y compris le client_secret que
+# Strava impose en query param sur push_subscriptions : on coupe ces logs.
+logging.getLogger("httpx").setLevel(logging.WARNING)
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
